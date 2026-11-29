@@ -151,8 +151,8 @@ const S7  = "https://streaming004.gestec-video.com/hls/";
 const SE7 = "https://especial7tv.gestec-video.com/hls/";
 
 const GROUPS = [
-  { id:"elecciones", name:"Elecciones", cols:4, rows:4,
-    slots:[[1,1,3,3],[4,1,1,1],[4,2,1,1],[4,3,1,1],[4,4,1,1],[1,4,1,1]], clock:[2,4,2,1],
+  { id:"elecciones", name:"Elecciones", cols:4, rows:3,
+    slots:[[1,1,2,2],[3,1,1,1],[4,1,1,1],[3,2,1,1],[4,2,1,1],[1,3,1,1],[2,3,1,1],[3,3,1,1]], clock:[4,3,1,1],
     channels:[
       { id:"la1",  name:"La 1",              url:"https://rtvelivestream.rtve.es/rtvesec/la1/la1_main_dvr.m3u8", backup:"https://ztnr.rtve.es/ztnr/1688877.m3u8" },
       { id:"24h",  name:"24h",               url:"https://ztnr.rtve.es/ztnr/1694255.m3u8", backup:"https://rtvelivestream.rtve.es/rtvesec/24h/24h_main_dvr.m3u8" },
@@ -160,6 +160,8 @@ const GROUPS = [
       { id:"cex",  name:"Canal Extremadura", url:"https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8" },
       { id:"csur", name:"Canal Sur",         url:"https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8", backup:"https://live-24-canalsur.interactvty.pro/9bb0f4edcb8946e79f5017ddca6c02b0/74cdbd1b401a7598ab8f3e9b5652c9909daa60dd4f6f96f28396a3f1cfd926f2.m3u8" },
       { id:"tm",   name:"Telemadrid",        url:"https://live.telemadrid.cross-media.es/6389770581112/eu-central-1/6416060453001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiajI5YjgyLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNjA2MDQ1MzAwMSIsImVobiI6ImxpdmUudGVsZW1hZHJpZC5jcm9zcy1tZWRpYS5lcyIsImlzcyI6ImJsaXZlLXBsYXliYWNrLXNvdXJjZS1hcGkiLCJzdWIiOiJwYXRobWFwdG9rZW4iLCJhdWQiOlsiNjQxNjA2MDQ1MzAwMSJdLCJqdGkiOiI2Mzg5NzcwNTgxMTEyIn0.kqriAMUkHT6m0V6wkCHJum_EUyL4PAi1zJMKlfmYHEU/playlist-hls.m3u8" },
+      { id:"rtpn", name:"RTP Notícias",      url:"https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/chunklist_b2540000_DVR_slpor.m3u8", backup:"https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8" },
+      { id:"cnnp", name:"CNN Portugal",      url:"https://video-auth7.iol.pt/live_cnn/live_cnn/edge_servers/cnn-720p/chunks.m3u8?nimblesessionid=488535578&wmsAuthSign=c2VydmVyX3RpbWU9MTEvMjkvMjAyNiAyOjQxOjUxIFBNJmhhc2hfdmFsdWU9bEJ4OS8zLzRjakQ5dmF4NlJONUJyQT09JnZhbGlkbWludXRlcz0xNDQwJmlkPTYwMTQxZjNjLTk4OWUtNGI1MC05OTAwLTc5M2FjZWU2ZWMzMA==" },   // enlace con token, válido 24 h desde el 29/11 14:41 UTC
     ]},
   { id:"7tv", name:"7TV", cols:5, rows:4, first:"7and",   // Andalucía siempre en PGM; el resto, por ciudad
     slots:[[1,1,2,2],[3,1,1,1],[4,1,1,1],[5,1,1,1],[3,2,1,1],[4,2,1,1],[5,2,1,1],[1,3,1,1],[2,3,1,1],[3,3,1,1],[4,3,1,1],[5,3,1,1],[1,4,1,1],[2,4,1,1],[3,4,1,1]], clock:[4,4,2,1],
