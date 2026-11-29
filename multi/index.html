@@ -160,7 +160,7 @@ const GROUPS = [
       { id:"cex",  name:"Canal Extremadura", url:"https://d2ymuyhevki1a1.cloudfront.net/wct-ddd2992e-86fc-4611-a491-7f392259e9ba/continuous/9be76611-d2cd-474d-bf19-ef702ba31b02/index.m3u8" },
       { id:"csur", name:"Canal Sur",         url:"https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8", backup:"https://live-24-canalsur.interactvty.pro/9bb0f4edcb8946e79f5017ddca6c02b0/74cdbd1b401a7598ab8f3e9b5652c9909daa60dd4f6f96f28396a3f1cfd926f2.m3u8" },
       { id:"tm",   name:"Telemadrid",        url:"https://live.telemadrid.cross-media.es/6389770581112/eu-central-1/6416060453001/eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJob3N0IjoiajI5YjgyLmVncmVzcy5haGc3NmwiLCJhY2NvdW50X2lkIjoiNjQxNjA2MDQ1MzAwMSIsImVobiI6ImxpdmUudGVsZW1hZHJpZC5jcm9zcy1tZWRpYS5lcyIsImlzcyI6ImJsaXZlLXBsYXliYWNrLXNvdXJjZS1hcGkiLCJzdWIiOiJwYXRobWFwdG9rZW4iLCJhdWQiOlsiNjQxNjA2MDQ1MzAwMSJdLCJqdGkiOiI2Mzg5NzcwNTgxMTEyIn0.kqriAMUkHT6m0V6wkCHJum_EUyL4PAi1zJMKlfmYHEU/playlist-hls.m3u8" },
-      { id:"rtpn", name:"RTP Notícias",      url:"/proxy/rtpn/playlist.m3u8", backup:"/proxy/rtpn/chunklist_b2540000_DVR_slpor.m3u8" },   // vía Netlify (ver _redirects)
+      { id:"rtpn", name:"RTP Notícias",      url:"https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/chunklist_b2540000_DVR_slpor.m3u8", backup:"https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/playlist.m3u8" },
       { id:"cnnp", name:"CNN Portugal",      url:"https://video-auth7.iol.pt/live_cnn/live_cnn/edge_servers/cnn-720p/chunks.m3u8?nimblesessionid=488535578&wmsAuthSign=c2VydmVyX3RpbWU9MTEvMjkvMjAyNiAyOjQxOjUxIFBNJmhhc2hfdmFsdWU9bEJ4OS8zLzRjakQ5dmF4NlJONUJyQT09JnZhbGlkbWludXRlcz0xNDQwJmlkPTYwMTQxZjNjLTk4OWUtNGI1MC05OTAwLTc5M2FjZWU2ZWMzMA==" },   // enlace con token, válido 24 h desde el 29/11 14:41 UTC
     ]},
   { id:"7tv", name:"7TV", cols:5, rows:4, first:"7and",   // Andalucía siempre en PGM; el resto, por ciudad
@@ -274,7 +274,7 @@ function makeTile(ch, i){
   el.querySelector(".nm").textContent = ch.name;
   wall.insertBefore(el, $("panel"));
   const t = { ch, i, el, pic:el.querySelector(".pic"), msgB:el.querySelector(".msg b"), msgS:el.querySelector(".msg small"),
-              media:null, hls:null, backup:false, stall:null, retry:null, boot:null, yt:false, dead:false };
+              media:null, hls:null, backup:false, native:false, stall:null, retry:null, boot:null, yt:false, dead:false };
   el.querySelector(".snd").addEventListener("click", e => { e.stopPropagation(); unlock(); toggleAudio(i); });
   el.querySelector(".gear").addEventListener("click", e => { e.stopPropagation(); openEditor(i); });
   el.addEventListener("click", () => { unlock(); toPgm(i); });
@@ -333,7 +333,7 @@ function start(t){
   v.addEventListener("playing", () => { clearTimeout(t.stall); setState(t, null); applyAudio(t); });
   v.addEventListener("error", () => { if(!t.hls && !t.dead) fail(t); });
 
-  if(window.Hls && Hls.isSupported()){
+  if(window.Hls && Hls.isSupported() && !t.native){
     const h = new Hls({ capLevelToPlayerSize:true, liveSyncDurationCount:3, maxBufferLength:12,
                         manifestLoadingMaxRetry:2, levelLoadingMaxRetry:2, fragLoadingMaxRetry:3 });
     h.on(Hls.Events.ERROR, (e, d) => {
@@ -348,8 +348,12 @@ function start(t){
   v.play().catch(() => {});
 }
 
+const canNative = document.createElement("video").canPlayType("application/vnd.apple.mpegurl") !== "";
 function fail(t){
   if(t.dead) return;
+  /* Si falla con hls.js (p. ej. por CORS), se prueba el reproductor nativo del aparato. */
+  if(!t.native && !t.yt && canNative && window.Hls && Hls.isSupported()){ t.native = true; start(t); return; }
+  t.native = false;
   const hasBackup = !custom[t.ch.id] && t.ch.backup;
   if(hasBackup && !t.backup){ t.backup = true; start(t); return; }
   stop(t); t.dead = false; t.backup = false;
@@ -418,7 +422,7 @@ function saveEditor(val){
   val = (val || "").trim();
   if(val && val !== ch.url) custom[ch.id] = val; else delete custom[ch.id];
   store.set("mv:urls", custom);
-  closeEditor(); t.backup = false; start(t);
+  closeEditor(); t.backup = false; t.native = false; start(t);
   toast("Enlace guardado para " + ch.name, 3000);
 }
 $("edSave").addEventListener("click", () => saveEditor($("edUrl").value));
