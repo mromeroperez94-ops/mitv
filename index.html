@@ -12,7 +12,7 @@
     --bg:#000; --panel:rgba(10,14,22,.94); --row:rgba(255,255,255,.04);
     --txt:#f3f6fb; --dim:#8d99ad; --line:rgba(255,255,255,.08);
     --acc:#5aa9ff; --acc-ink:#04121f; --live:#ff4d5e;
-    --pt:#e8423f; --and:#2fbf71; --loc:#2fb6a3; --ptv:#a78bfa; --s7:#ff8a5b;
+    --pt:#e8423f; --int:#f2b705; --and:#2fbf71; --loc:#2fb6a3; --ptv:#a78bfa; --s7:#ff8a5b;
     --safe-x:4vw; --safe-y:4vh;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -263,6 +263,9 @@ const SECTIONS = [
   { title:"Portugal", short:"Portugal", color:"var(--pt)", channels:[
     { name:"CNN Portugal", url:"https://video-auth7.iol.pt/live_cnn/live_cnn/edge_servers/cnn-720p/chunks.m3u8?nimblesessionid=488535578&wmsAuthSign=c2VydmVyX3RpbWU9MTEvMjkvMjAyNiAyOjQxOjUxIFBNJmhhc2hfdmFsdWU9bEJ4OS8zLzRjakQ5dmF4NlJONUJyQT09JnZhbGlkbWludXRlcz0xNDQwJmlkPTYwMTQxZjNjLTk4OWUtNGI1MC05OTAwLTc5M2FjZWU2ZWMzMA==", logo:FB("cnnportugal") },
     { name:"RTP Notícias", url:"https://streaming-live.rtp.pt/livetvhlsDVR/rtpnHDdvr.smil/chunklist_b2540000_DVR_slpor.m3u8", logo:FB("rtpnoticias") },
+  ]},
+  { title:"Internacional", short:"Internacional", color:"var(--int)", channels:[
+    { name:"CNN en Español", url:"https://ds2c506obo7m8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-7zjq3tdqasbg8/index.m3u8", logo:FB("CNNee") },
   ]},
   { title:"Andalucía", short:"Andalucía", color:"var(--and)", channels:[
     { name:"Canal Sur", url:"https://dfk2a268yviz9.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-ddiii1m6jt6of/CanalSurAndaluciaES.m3u8", backup:"https://live-24-canalsur.interactvty.pro/9bb0f4edcb8946e79f5017ddca6c02b0/74cdbd1b401a7598ab8f3e9b5652c9909daa60dd4f6f96f28396a3f1cfd926f2.m3u8", logo:FB("canalsurradioytv") },
